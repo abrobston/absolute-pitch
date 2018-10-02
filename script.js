@@ -74,13 +74,27 @@ notes = downToF.concat(notes, octaveFromA3, octaveFromA4, upToC);
 $(() => {
   let answer = null;
   let oscillator = null;
+  let isPlaying = false;
   $("#play").on("click", () => {
+    if (isPlaying) {
+      oscillator.stop();
+      isPlaying = false;
+      return;
+    }
     if (answer === null) {
       answer = notes[Math.floor(Math.random() * notes.length)];
-      oscillator = new OscillatorNode({
-        type: "sine"
-      });
+      let context = new (window.AudioContext || window.webkitAudioContext)();
+      oscillator = context.createOscillator();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(answer.hertz, context.currentTime);
+      oscillator.connect(context.destination);
     }
+    isPlaying = true;
+    oscillator.start();
+    setTimeout(3000, () => {
+      oscillator.stop();
+      isPlaying = false;
+    });
     
     
   });
