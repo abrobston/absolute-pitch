@@ -72,7 +72,18 @@ let octaveFromA4 = notes.map(n => {
 notes = downToF.concat(notes, octaveFromA3, octaveFromA4, upToC);
 
 $(() => {
-  
+  let answer = null;
+  let oscillator = null;
+  $("#play").on("click", () => {
+    if (answer === null) {
+      answer = notes[Math.floor(Math.random() * notes.length)];
+      oscillator = new OscillatorNode({
+        type: "sine"
+      });
+    }
+    
+    
+  });
 });
 
 
