@@ -44,13 +44,16 @@ for (let i = 0; i < pitchClasses.length; i++) {
     case "A#":
     case "B":
     case "C":
-      upToC.push
-      
+      upToC.push({
+        note: pitchClass,
+        octave: octave + 3,
+        hertz: current * 8
+      });
+      break;
+  }    
 }
 
-
-
-let nextOctave = notes.map(n => {
+let octaveFromA3 = notes.map(n => {
   return {
     note: n.note,
     octave: n.octave + 1,
@@ -58,12 +61,18 @@ let nextOctave = notes.map(n => {
   };
 });
 
-let prevOctave = notes.map(n => {
+let octaveFromA4 = notes.map(n => {
   return {
     note: n.note,
-    octave: n.octave - 1,
-    hertz: n.hertz / 2
+    octave: n.octave + 2,
+    hertz: n.hertz * 4
   }
+});
+
+notes = downToF.concat(notes, octaveFromA3, octaveFromA4, upToC);
+
+$(() => {
+  
 });
 
 
