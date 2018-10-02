@@ -98,6 +98,24 @@ $(() => {
     
     
   });
+  
+  $(".key").on("click", e => {
+    if (answer === null) {
+      return;
+    }
+    let pitchClass = $(e.currentTarget).data("pitch-class");
+    if (pitchClass === answer.note) {
+      $("#result").text("Correct");
+      if (isPlaying) {
+        isPlaying = false;
+        oscillator.stop();
+      }
+      answer = null;
+      oscillator = null;
+    } else {
+      $("#result").text("Incorrect");
+    }
+  });
 });
 
 
