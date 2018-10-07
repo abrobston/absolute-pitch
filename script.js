@@ -82,7 +82,10 @@ $(() => {
       return;
     }
     if (answer === null) {
-      answer = notes[Math.floor(Math.random() * notes.length)];
+      let phoneMode = $("#phone-mode").is(":checked");
+      do {
+        answer = notes[Math.floor(Math.random() * notes.length)];
+      } while (!phoneMode || answer.octave < 3);
       let context = new (window.AudioContext || window.webkitAudioContext)();
       oscillator = context.createOscillator();
       oscillator.type = "sine";
